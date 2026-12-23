@@ -1,4 +1,4 @@
-module crowdfund::fund;
+module suicrowdfund::fund;
 
 
 use std::string::String;
@@ -17,8 +17,8 @@ donors: u64,
 public fun create(
 title: String,
 description: String,
-image_url: String,
-ctx: &mut Txcontext,
+img_url: String,
+ctx: &mut TxContext,
 ):
 
 ID {
@@ -27,7 +27,7 @@ id: object::new(ctx),
 creator: ctx.sender(),
 title,
 description,
-image_url,
+img_url,
 raised: 0,
 donors: 0,
 
@@ -37,5 +37,3 @@ let id = object::id(&campaign);
 transfer::share_object(campaign); 
 id // this is what happens when your mom calls you for the 100th time and you lose track of what u were doin
 }
-
-
